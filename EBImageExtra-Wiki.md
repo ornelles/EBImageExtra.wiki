@@ -1,18 +1,18 @@
 ## EBImageExtra
-### Create and place the related region of interest in multiple images
-Load the `EBImageExtra` package and grayscale images that have the contrast and brightness adjusted. Here, two fields of cells were photographed by phase-contrast, DAPI, green, and red fluorescence generating two sets of four grayscale images. The images are loaded and plotted with frame numbers.
+### Create and place a region of interest in multiple images
+Load the `EBImageExtra` package. Load grayscale micrographs with contrast and brightness adjusted. Here, two fields of cells were photographed in phase-contrast, DAPI, green, and red fluorescence to generate two sets of four grayscale images. The images are loaded and plotted with frame numbers.
 ``` r
 if (!require(EBImageExtra, quietly = TRUE))
-	load_all("~/github/EBImageExtra")
+  load_all("~/github/EBImageExtra")
 f <- system.file("inst", "extdata", "multi.tif", package="EBImageExtra")
 x <- readImage(f)
 plotStack(x, nx = 4, label = TRUE)
 ```
 ![raw image stack"](/images/raw image stack.jpg)
 
-For this example, an inset of the same dimension is to be added to each set. Therefore, the largest inset will be chosen first and this size applied to the other inset. From the plot of the stack, frame 8 has the largest cell worth highlighting in the inset. This is chosen interactively with `getROI`. The dimensions and coordinate of the inset is recorded.
+Here, an inset of the same dimension is to be added to each set of images. Therefore, the largest inset will be chosen first and this size applied to the other inset. From the plot of the stack, frame 8 has the largest cell worth highlighting in the inset. This is chosen interactively with `getROI`. The dimensions and coordinate of the inset is recorded.
 ``` r
-ins <- getROI(x[,,8]) # or getROI(getFrame(x, 8, type = "render"))
+ins <- getROI(x[,,8]) # or getROI(getFrame(x, 8, type = "render")) # interactively
 ins <- getROI(x[,,8], 430, 120, 570, 220) # assign value for example purposes
 plot(ins) # verify the inset
 w <- dim(ins)[1]
