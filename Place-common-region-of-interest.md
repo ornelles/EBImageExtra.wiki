@@ -1,5 +1,3 @@
-## EBImageExtra
-### Create and place a region of interest in multiple images
 Load the `EBImageExtra` package. Load grayscale micrographs with contrast and brightness adjusted. Here, two fields of cells were photographed in phase-contrast, DAPI, green, and red fluorescence to generate two sets of four grayscale images. The images are loaded and plotted with frame numbers.
 ``` r
 if (!require(EBImageExtra, quietly = TRUE))
