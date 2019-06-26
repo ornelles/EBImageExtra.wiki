@@ -18,7 +18,7 @@ w <- dim(ins)[1]
 h <- dim(ins)[2]
 loc <- ins@loc # extract the location slot for later use
 ```
-<img width=512 src="images/common_roi_roi1_selection.jpg" alt="ROI selection">
+<img align="center" width=512 src="images/common_roi_roi1_selection.jpg" alt="ROI selection">
 
 The width and height of the selected inset (in `loc`) is used to select an inset from the next frame, frame #4. In this example, the final selection is made by specifying the **center** of the roi as `(397,399)` and using values for the width and height in `(w,h)`. This form could be applied to the `(xm,ym)` coordinates provided by the `parseImages` function.
 
@@ -32,8 +32,8 @@ loc <- list(ins@loc, loc) # create list of locations
 The resulting insets are shown here.
 
 <p align="center">
-  <img width="256" src="images/common_roi_inset1.jpg" alt="inset 1">
-  <img width="256" src="images/common_roi_inset2.jpg" alt="inset 2">
+  <img widht=256 height="180" src="images/common_roi_inset1.jpg" alt="inset 1">
+  <img width=256 height="180" src="images/common_roi_inset2.jpg" alt="inset 2">
 </p>
 
 Add a vector of positions for the insets.
