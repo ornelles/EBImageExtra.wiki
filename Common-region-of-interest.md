@@ -8,6 +8,7 @@ plotStack(x, nx = 4, label = TRUE)
 ```
 ![raw image stack](/images/common_roi_raw_image_stack.jpg)
 
+![test](images/common_roi_final.jpg)
 Here, an inset of the same dimension is to be added to each set of images. Therefore, the largest inset will be chosen first and this size applied to the other inset. From the plot of the stack, frame 8 has the largest cell worth highlighting in the inset. This is chosen interactively with `getROI`. The dimensions and coordinate of the inset is recorded.
 ``` r
 ins <- getROI(x[,,8]) # or getROI(getFrame(x, 8, type = "render")) # interactively
