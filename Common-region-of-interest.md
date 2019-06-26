@@ -19,7 +19,7 @@ loc <- ins@loc # extract the location slot for later use
 ```
 ![roi1 selection](images/common_roi_roi1_selection.jpg)
 
-![inset1](images/common_roi_inset1.jpg)
+<img src="images/common_roi_inset1.jpg" width="128">
 
 Use the width and height of the selected inset to select an inset from frame 4. Note that the final selection is made by specifying the **center** of the roi as `(397,399)` and using values for the width and height in `(w,h)`. This form could be applied to the `(xm,ym)` coordinates provided by the `parseImages` function.
 ```r
