@@ -8,7 +8,7 @@ plotStack(x, nx = 4, label = TRUE)
 ```
 <img src="images/common_roi_raw_image_stack.jpg" alt="raw image stack">
 
-The objective is to add an inset of the same dimension to each set of images. Therefore, the largest inset will be chosen first and this size applied to the remaining insets (other inset). From the plot of the stack, frame 8 has the largest cell worth highlighting in the inset. This is chosen interactively with `getROI` and the dimensions of the inset is recorded in `loc`. The image shows the marks used to select the first region of inset.
+The objective is to add an inset of the same dimension to each set of images. Therefore, the largest inset will be chosen first and this size applied to the remaining insets (other inset). From the plot of the stack, frame 8 has the largest cell worth highlighting in the inset. This is chosen interactively with `getROI` and the dimensions of the inset is recorded in `loc`. The image below shows the marks used to select the first region of inset.
 
 ``` r
 ins <- getROI(x[,,8]) # or getROI(getFrame(x, 8, type = "render")) # interactively
@@ -18,7 +18,9 @@ w <- dim(ins)[1]
 h <- dim(ins)[2]
 loc <- ins@loc # extract the location slot for later use
 ```
-<img align="center" width=512 src="images/common_roi_roi1_selection.jpg" alt="ROI selection">
+<p align="center">
+  <img width=512 src="images/common_roi_roi1_selection.jpg" alt="ROI selection">
+</p>
 
 The width and height of the selected inset (in `loc`) is used to select an inset from the next frame, frame #4. In this example, the final selection is made by specifying the **center** of the roi as `(397,399)` and using values for the width and height in `(w,h)`. This form could be applied to the `(xm,ym)` coordinates provided by the `parseImages` function.
 
@@ -32,7 +34,7 @@ loc <- list(ins@loc, loc) # create list of locations
 The resulting insets are shown here.
 
 <p align="center">
-  <img widht=256 height="180" src="images/common_roi_inset1.jpg" alt="inset 1">
+  <img width=256 height="180" src="images/common_roi_inset1.jpg" alt="inset 1">
   <img width=256 height="180" src="images/common_roi_inset2.jpg" alt="inset 2">
 </p>
 
@@ -62,8 +64,7 @@ ans <- lapply(list(ph, dna, e4, e1b), function(tgt) {
   ins <- Map(getROI, tgt, loc)
   tgt <- Map(putROI, tgt, ins, position = pos, lwd = 6, mag = 2.5)
   tgt <- Map(drawROI, tgt, ins, lwd = 3)
-  tgt <- combine(tgt)
-  return(tgt)
+  combine(tgt)
 })
 img <- combine(ans) # collapse list of length 4
 img <- tStack(img, 4) # re-order
